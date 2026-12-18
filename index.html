@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ทำเนียบรายชื่อนายทหารชั้นผู้ใหญ่ ทอ.และ ผบ.กองบิน</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', 'Inter', 'sans-serif']
+          },
+          colors: {
+            rtaf: {
+              navy: '#0B1F3A',
+              blue: '#1E3A8A',
+              sky: '#0284C7',
+              bg: '#F0F4F8',
+              card: '#FFFFFF',
+              gold: '#D4AF37'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Sarabun', 'Inter', sans-serif;
+      background-color: #F0F4F8;
+      color: #0f172a;
+    }
+    .table-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    .emblem-shadow {
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+    }
+    /* กรอบเหรียญ/ตราอาร์มพิธีการ ขอบดิ้นทองสองชั้น (เปลี่ยนเป็นโทนน้ำเงินเข้มได้โดยสลับคลาส rtaf-plate-navy) */
+    .rtaf-medallion {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      padding: 3.5px;
+      background: conic-gradient(
+        from 140deg,
+        #FEF3C7 0deg,
+        #D4AF37 52deg,
+        #8A6508 118deg,
+        #EBD06E 182deg,
+        #9A7209 246deg,
+        #FDE68A 308deg,
+        #FEF3C7 360deg
+      );
+      box-shadow:
+        0 0 0 1px rgba(253, 230, 138, 0.35),
+        0 10px 24px -6px rgba(4, 14, 30, 0.65),
+        0 4px 12px -2px rgba(2, 132, 199, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .rtaf-medallion:hover {
+      transform: scale(1.03);
+      box-shadow:
+        0 0 0 1.5px rgba(253, 230, 138, 0.55),
+        0 14px 28px -6px rgba(4, 14, 30, 0.72),
+        0 0 18px rgba(212, 175, 55, 0.28);
+    }
+    .rtaf-collar {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      padding: 4.5px;
+      background: linear-gradient(145deg, #16325C 0%, #071528 100%);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.16);
+    }
+    .rtaf-plate {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* พื้นหลังขาวมุกช่วยขับสีตรา ทอ. ให้คมชัดและกลืนขอบพื้นขาวของภาพอัตโนมัติ */
+      background: radial-gradient(circle at 35% 28%, #FFFFFF 0%, #FFFFFF 64%, #E8EEF5 100%);
+      box-shadow:
+        inset 0 2px 6px rgba(11, 31, 58, 0.16),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.35);
+    }
+    .rtaf-plate-navy {
+      background: radial-gradient(circle at 35% 28%, #1D3E72 0%, #0F2547 58%, #071528 100%);
+      box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(253, 230, 138, 0.32);
+    }
+    .rtaf-logo-img {
+      width: 100%;
+      height: 100%;
+      padding: 5px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+    .rtaf-plate-navy .rtaf-logo-img {
+      mix-blend-mode: normal;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+    }
+    .rtaf-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.08) 32%,
+        rgba(255, 255, 255, 0) 52%
+      );
+    }
+    .header-glow {
+      position: absolute;
+      top: -60px;
+      left: -40px;
+      width: 280px;
+      height: 280px;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, rgba(56, 189, 248, 0.08) 45%, rgba(11, 31, 58, 0) 72%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- ส่วนหัวโทนกรมท่า-ฟ้า พร้อมโลโก้กองทัพอากาศในกรอบเหรียญขอบดิ้นทองสองชั้น -->
+  <header class="relative overflow-hidden bg-gradient-to-r from-[#0B1F3A] via-[#1E3A8A] to-[#0284C7] text-white shadow-lg border-b-2 border-[#D4AF37]/75">
+    <div class="header-glow" aria-hidden="true"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+      <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 text-center sm:text-left">
+        <!-- โลโก้กองทัพอากาศไทย (Royal_Thai_Air_Force.webp) ในกรอบตราอาร์มพิธีการ -->
+        <div class="shrink-0 flex items-center justify-center">
+          <div class="rtaf-medallion w-20 h-20 sm:w-24 sm:h-24" title="ตราสัญลักษณ์กองทัพอากาศไทย">
+            <div class="rtaf-collar">
+              <!-- เส้นด้ายปักทองขอบใน (สื่อถึงตราอาร์มปัก ทอ.) -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="innerGoldStitch" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FDE68A" />
+                    <stop offset="50%" stop-color="#D4AF37" />
+                    <stop offset="100%" stop-color="#9A7209" />
+                  </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="47.4" stroke="url(#innerGoldStitch)" stroke-width="1.6" stroke-dasharray="3.2 2.4" opacity="0.95" />
+              </svg>
+              <div class="rtaf-plate">
+                <img
+                  id="rtafLogo"
+                  src="https://drive.google.com/thumbnail?id=1JpxJrR8vfokDpFuzIwTir9UQM4QKTPjN&sz=w800"
+                  alt="ตราสัญลักษณ์กองทัพอากาศไทย"
+                  class="rtaf-logo-img"
+                  onerror="handleLogoFallback(this)"
+                />
+                <div
+                  id="rtafLogoFallback"
+                  class="hidden absolute inset-0 rounded-full bg-gradient-to-b from-[#172F54] to-[#071528] items-center justify-center flex-col leading-none text-[#FDE68A]"
+                  title="กรุณาวางไฟล์ Royal_Thai_Air_Force.webp ไว้ในโฟลเดอร์เดียวกับไฟล์ HTML นี้ หรือเปิดสิทธิ์การแชร์บน Google Drive"
+                >
+                  <span class="text-base sm:text-lg font-bold tracking-wide">ทอ.</span>
+                  <span class="text-[8px] sm:text-[9px] text-amber-200/80 tracking-widest mt-0.5">RTAF</span>
+                </div>
+                <div class="rtaf-sheen" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold bg-white/10 border border-[#FDE68A]/35 backdrop-blur-sm px-3 py-0.5 rounded-full text-sky-100 mb-1.5 shadow-sm">
+            <span>กองทัพอากาศ</span>
+            <span class="text-[#FDE68A]/80">•</span>
+            <span>ข้อมูล ต.ค. 69</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white drop-shadow-sm">
+            ทำเนียบรายชื่อนายทหารชั้นผู้ใหญ่ ทอ. (ต.ค. 69) และ ผบ.กองบิน
+          </h1>
+          <p class="text-xs sm:text-sm text-sky-100/90 mt-0.5">
+            ค้นหา กรอง เรียงลำดับ และคัดลอกข้อมูลรายชื่อนายทหารชั้นผู้ใหญ่ (180 รายการ) และ ผบ.กองบิน (13 รายการ)
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+    <!-- การ์ดสรุปสถิติ -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">จำนวนทั้งหมดที่แสดง</div>
+        <div id="statFiltered" class="text-2xl font-bold text-rtaf-navy mt-1">0</div>
+        <div id="statTotal" class="text-xs text-slate-400 mt-0.5">จากทั้งหมด 193 รายชื่อ</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">น.ชั้นผู้ใหญ่</div>
+        <div id="statSenior" class="text-2xl font-bold text-rtaf-blue mt-1">0</div>
+        <div id="statSeniorSub" class="text-xs text-slate-400 mt-0.5">พล.อ.อ. / พล.อ.ท. / พล.อ.ต. / พล.อ.ต.หญิง</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">ผบ.กองบิน</div>
+        <div id="statWing" class="text-2xl font-bold text-rtaf-sky mt-1">0</div>
+        <div id="statWingSub" class="text-xs text-slate-400 mt-0.5">ระดับ น.อ. / ผู้บังคับกองบิน</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">นรอ.</div>
+        <div id="statNro" class="text-2xl font-bold text-amber-600 mt-1">0</div>
+        <div id="statNroSub" class="text-xs text-slate-400 mt-0.5">เฉพาะที่ระบุ นรอ.</div>
+      </div>
+      <div class="col-span-2 sm:col-span-1 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">นายทหารหญิง</div>
+        <div id="statFemale" class="text-2xl font-bold text-indigo-700 mt-1">0</div>
+        <div id="statFemaleSub" class="text-xs text-slate-400 mt-0.5">พล.อ.ต.หญิง</div>
+      </div>
+    </section>
+
+    <!-- แผงค้นหาและตัวกรอง (Read-only, ไม่มี Import/Export, ไม่มี Add/Edit/Delete) -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+        <div class="sm:col-span-2 lg:col-span-6 relative">
+          <label for="searchInput" class="block text-xs font-semibold text-rtaf-navy mb-1">ค้นหาข้อมูล</label>
+          <div class="relative">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="ค้นหา ชื่อ, นามสกุล, ยศ, ตำแหน่ง, กลุ่ม หรือรุ่น ตท. ..."
+              class="w-full pl-11 pr-10 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-rtaf-sky focus:ring-2 focus:ring-rtaf-sky/20 outline-none text-sm transition"
+            />
+            <button id="btnClearSearch" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer" title="ล้างคำค้นหา">✕</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3">
+          <label for="filterGroup" class="block text-xs font-semibold text-rtaf-navy mb-1">กลุ่ม</label>
+          <select id="filterGroup" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:border-rtaf-sky focus:ring-2 focus:ring-rtaf-sky/20 outline-none">
+            <option value="ALL">ทั้งหมด</option>
+            <option value="น.ชั้นผู้ใหญ่ ทอ.">น.ชั้นผู้ใหญ่ ทอ.</option>
+            <option value="ผบ.กองบิน">ผบ.กองบิน</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-3">
+          <label for="filterRank" class="block text-xs font-semibold text-rtaf-navy mb-1">ยศ</label>
+          <select id="filterRank" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:border-rtaf-sky focus:ring-2 focus:ring-rtaf-sky/20 outline-none">
+            <option value="ALL">ทั้งหมด</option>
+            <option value="พล.อ.อ.">พล.อ.อ.</option>
+            <option value="พล.อ.ท.">พล.อ.ท.</option>
+            <option value="พล.อ.ต.">พล.อ.ต.</option>
+            <option value="พล.อ.ต.หญิง">พล.อ.ต.หญิง</option>
+            <option value="น.อ.">น.อ.</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 pt-3 border-t border-slate-100">
+        <div>
+          <label for="filterGender" class="block text-xs font-semibold text-rtaf-navy mb-1">ประเภทนายทหาร</label>
+          <select id="filterGender" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:border-rtaf-sky focus:ring-2 focus:ring-rtaf-sky/20 outline-none">
+            <option value="ALL">ทั้งหมด (ชาย/หญิง)</option>
+            <option value="FEMALE">นายทหารหญิง</option>
+            <option value="MALE">นายทหารชาย</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filterNro" class="block text-xs font-semibold text-rtaf-navy mb-1">สถานะ นรอ.</label>
+          <select id="filterNro" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:border-rtaf-sky focus:ring-2 focus:ring-rtaf-sky/20 outline-none">
+            <option value="ALL">ทั้งหมด</option>
+            <option value="ONLY">นรอ.</option>
+            <option value="NONE">ไม่ระบุ</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filterClassYear" class="block text-xs font-semibold text-rtaf-navy mb-1">รุ่น ตท. (เตรียมทหาร)</label>
+          <select id="filterClassYear" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:border-rtaf-sky focus:ring-2 focus:ring-rtaf-sky/20 outline-none">
+            <option value="ALL">ทั้งหมด</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="sortBy" class="block text-xs font-semibold text-rtaf-navy mb-1">เรียงลำดับตาม</label>
+          <select id="sortBy" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:border-rtaf-sky focus:ring-2 focus:ring-rtaf-sky/20 outline-none">
+            <option value="default">ลำดับเดิม</option>
+            <option value="name_asc">ชื่อ ก-ฮ</option>
+            <option value="class_asc">รุ่น ตท. น้อย → มาก</option>
+            <option value="class_desc">รุ่น ตท. มาก → น้อย</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-2 lg:col-span-1 flex items-end">
+          <button id="btnResetFilters" type="button" class="w-full px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-rtaf-navy text-sm font-semibold border border-slate-300 transition cursor-pointer">
+            ล้างตัวกรอง
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ตารางรายชื่อ (Desktop) และการ์ด (Mobile) -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="hidden md:block overflow-x-auto table-scroll">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead class="bg-rtaf-navy text-white font-semibold select-none">
+            <tr>
+              <th class="py-3.5 px-3 w-28 text-center">ลำดับ / กลุ่ม</th>
+              <th class="py-3.5 px-3.5">ยศ - ชื่อ - สกุล</th>
+              <th class="py-3.5 px-3.5">ตำแหน่ง</th>
+              <th class="py-3.5 px-3.5 w-24 text-center">นรอ.</th>
+              <th class="py-3.5 px-3.5 w-24 text-center">รุ่น ตท.</th>
+              <th class="py-3.5 px-3.5 w-24 text-center">คัดลอก</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-200/80 bg-white"></tbody>
+        </table>
+      </div>
+
+      <!-- มุมมองการ์ดสำหรับมือถือ -->
+      <div id="mobileList" class="md:hidden divide-y divide-slate-200/80 bg-white"></div>
+
+      <div id="emptyState" class="hidden py-14 px-4 text-center bg-white">
+        <div class="text-rtaf-navy text-base font-semibold">ไม่พบรายชื่อที่ตรงกับเงื่อนไขการค้นหา</div>
+        <p class="text-slate-500 text-sm mt-1">ลองเปลี่ยนคำค้นหา หรือกดปุ่ม "ล้างตัวกรอง" เพื่อแสดงรายชื่อทั้งหมด</p>
+        <button id="btnEmptyReset" type="button" class="mt-4 inline-flex items-center px-4 py-2 rounded-xl bg-rtaf-navy hover:bg-rtaf-blue text-white text-sm font-semibold transition cursor-pointer">
+          ล้างตัวกรองทั้งหมด
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-4 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>ข้อมูล ต.ค. 69</div>
+      <div>ทำเนียบรายชื่อนายทหารชั้นผู้ใหญ่ ทอ. และ ผบ.กองบิน</div>
+    </div>
+  </footer>
+
+  <!-- Toast แจ้งเตือนเมื่อคัดลอกสำเร็จ -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-rtaf-navy text-white text-sm font-medium shadow-lg border border-rtaf-sky/40 transition-opacity duration-200"></div>
+
+  <script>
+    // ข้อมูลนายทหารชั้นผู้ใหญ่ ทอ. (180 รายการ) และ ผบ.กองบิน (13 รายการ) รวม 193 รายการ
+    const OFFICERS_DATA = [
+      { id: 1, seq: 1, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'เสกสรร คันธา', pos: 'ผบ.ทอ.', nro: 'นรอ.', classYear: '26' },
+      { id: 2, seq: 2, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'วชิระพล เมืองน้อย', pos: 'รอง ผบ.ทอ.', nro: '', classYear: '27' },
+      { id: 3, seq: 3, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'ไพฑูรย์ ไล้เลิศ', pos: 'ปธ.คปษ.ทอ.', nro: '', classYear: '26' },
+      { id: 4, seq: 4, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'อนุรักษ์ รมณารักษ์', pos: 'ผช.ผบ.ทอ.(สายงานยุทธบริการ)', nro: 'นรอ.', classYear: '28' },
+      { id: 5, seq: 5, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'ระวิน ถนอมสิงห์', pos: 'ผช.ผบ.ทอ.(สายงานกิจการพิเศษ)', nro: 'นรอ.', classYear: '26' },
+      { id: 6, seq: 6, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'จักรกฤษณ์ ธรรมวิชัย', pos: 'เสธ.ทอ.', nro: 'นรอ.', classYear: '29' },
+      { id: 7, seq: 7, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'พิชิตไชย สุรกิจพิพัฒน์', pos: 'ผบ.คปอ.', nro: 'นรอ.', classYear: '27' },
+      { id: 8, seq: 8, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'นิทัศน์ ยูประพัฒน์', pos: 'หน.คณะ ฝสธ.ประจำ ผบช.', nro: 'นรอ.', classYear: '28' },
+      { id: 9, seq: 9, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'ขจรฤทธิ์ แก้วอำไพ', pos: 'ปษ.พิเศษ ทอ.', nro: 'นรอ.', classYear: '26' },
+      { id: 10, seq: 10, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'กฤษฎา สุพิชญ์', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '25' },
+      { id: 11, seq: 11, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'สฤษฎ์ วุทธีรพล', pos: 'ผทค.พิเศษ ทอ.', nro: 'นรอ.', classYear: '26' },
+      { id: 12, seq: 12, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'วิษณุ เนียมคำ', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '27' },
+      { id: 13, seq: 13, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'วิเชียร วิเชียรธรรม', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '28' },
+      { id: 14, seq: 14, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'นินาท มูลจนะบาตร์', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '26' },
+      { id: 15, seq: 15, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'ณรัฐ บุญประเสริฐ', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '27' },
+      { id: 16, seq: 16, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'สันติ แก้วสนธิ', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '27' },
+      { id: 17, seq: 17, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'ปิยะกิตติ์ สุทธิวัฒน์ธนากูล', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '27' },
+      { id: 18, seq: 18, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'วัลลภ ประสงค์กิจ', pos: 'ผทค.พิเศษ ทอ.', nro: 'นรอ.', classYear: '25' },
+      { id: 19, seq: 19, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'ขจรศักดิ์ พ่วงจินดา', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '26' },
+      { id: 20, seq: 20, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'ธนเสฏฐ์ ธรรมอำนวยกิจ', pos: 'ผทค.พิเศษ ทอ.', nro: 'นรอ.', classYear: '27' },
+      { id: 21, seq: 21, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'พลวัตร อินทรวิเศษ', pos: 'ผทค.พิเศษ ทอ.', nro: 'นรอ.', classYear: '27' },
+      { id: 22, seq: 22, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'วิชัย ดีชัย', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '27' },
+      { id: 23, seq: 23, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'สมใจ ชัยวงษ์', pos: 'ผทค.พิเศษ ทอ.', nro: 'นรอ.', classYear: '27' },
+      { id: 24, seq: 24, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'นิพนธ์ โพธิ์เจริญ', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '26' },
+      { id: 25, seq: 25, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'ประสิทธิ์ ดำรงค์ปรีชา', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '27' },
+      { id: 26, seq: 26, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'ปริญญา ธานี', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '25' },
+      { id: 27, seq: 27, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'ประชากร เพ่งผล', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '26' },
+      { id: 28, seq: 28, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.อ.', name: 'จุมพล คล้อยภยันต์', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '28' },
+      { id: 29, seq: 29, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'ธีรพล สนแจ้ง', pos: 'รอง เสธ.ทอ.(กพ.)', nro: '', classYear: '27' },
+      { id: 30, seq: 30, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'วิโรช พยาน้อย', pos: 'รอง เสธ.ทอ.(ขว.)', nro: '', classYear: '27' },
+      { id: 31, seq: 31, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'อังคาร อินทรา', pos: 'รอง เสธ.ทอ.(ยก.)', nro: 'นรอ.', classYear: '28' },
+      { id: 32, seq: 32, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'อิทธิกร พงศ์อัจฉรีย์', pos: 'รอง เสธ.ทอ.(กบ.)', nro: '', classYear: '27' },
+      { id: 33, seq: 33, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'ธีระวัฒน์ อินทรไพโรจน์', pos: 'รอง เสธ.ทอ.(กร., กษ.)', nro: '', classYear: '27' },
+      { id: 34, seq: 34, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'วิสูตร อินทร์ขำ', pos: 'รอง ผบ.คปอ.(ปฏิบัติการ)', nro: 'นรอ.', classYear: '28' },
+      { id: 35, seq: 35, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'แมนสรวง สุวรรณ', pos: 'รอง ผบ.คปอ.(บริหาร)', nro: 'นรอ.', classYear: '29' },
+      { id: 36, seq: 36, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'ชัชพล ลายประดิษฐ์', pos: 'ผบ.อย.', nro: '', classYear: '30' },
+      { id: 37, seq: 37, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'โสรวาร ป้อมสนาม', pos: 'จก.กพ.ทอ.', nro: '', classYear: '28' },
+      { id: 38, seq: 38, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'วสุ มโนสิทธิศักดิ์', pos: 'จก.ขว.ทอ.', nro: 'นรอ.', classYear: '28' },
+      { id: 39, seq: 39, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'พูนศักดิ์ ปิยะรัตน์', pos: 'จก.ยก.ทอ.', nro: 'นรอ.', classYear: '29' },
+      { id: 40, seq: 40, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'อนุรักษ์ ศิริวงศ์', pos: 'จก.กบ.ทอ.', nro: '', classYear: '27' },
+      { id: 41, seq: 41, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'อภิรัตน์ รังสิมาการ', pos: 'จก.กร.ทอ.', nro: '', classYear: '27' },
+      { id: 42, seq: 42, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'ธนศักดิ์ บุญถนอม', pos: 'จก.ทสส.ทอ.', nro: '', classYear: '28' },
+      { id: 43, seq: 43, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'ภูวไนย บุญวรรณ', pos: 'ปช.ทอ.', nro: 'นรอ.', classYear: '28' },
+      { id: 44, seq: 44, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'อานนท์ จารุสมบัติ', pos: '', nro: '', classYear: '30' },
+      { id: 45, seq: 45, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'ศักดิธัช กุลวุฒิภาคย์', pos: 'จก.ชอ.', nro: '', classYear: '27' },
+      { id: 46, seq: 46, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'โกวิทย์ ทิพาเสถียร', pos: 'จก.สอ.ทอ.', nro: '', classYear: '26' },
+      { id: 47, seq: 47, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'ชเนนทร์ สุขวารี', pos: 'จก.สพ.ทอ.', nro: '', classYear: '26' },
+      { id: 48, seq: 48, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'นคร บุญมี', pos: 'จก.พอ.', nro: '', classYear: '' },
+      { id: 49, seq: 49, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'ประภาส ศรีประเสริฐ', pos: 'จก.ยศ.ทอ.', nro: '', classYear: '26' },
+      { id: 50, seq: 50, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'กฤษณะ เปี่ยมศรี', pos: 'ผบ.รร.นนก.', nro: 'นรอ.', classYear: '31' },
+      { id: 51, seq: 51, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'กาลิทัส กมุทชาติ', pos: 'ผอ.ศวอ.ทอ.', nro: '', classYear: '28' },
+      { id: 52, seq: 52, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'พันเทพ เนียมพลอย', pos: 'รอง หน.คณะ ฝสธ.ประจำ ผบช.', nro: 'นรอ.', classYear: '26' },
+      { id: 53, seq: 53, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'สุรพงษ์ ศรีวนิชย์', pos: 'หน.ฝสธ.ประจำ ผบ.ทอ.', nro: 'นรอ.', classYear: '32' },
+      { id: 54, seq: 54, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'กิตติพงษ์ แก้วภา', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '27' },
+      { id: 55, seq: 55, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'ธนชัย อากาศวรรธนะ', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '27' },
+      { id: 56, seq: 56, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'สุรกิจ สมทวิวัฒนกุล', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '26' },
+      { id: 57, seq: 57, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'พัฒนพงศ์ พัฒนะมงคล', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '26' },
+      { id: 58, seq: 58, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'เอนก สุขวิลัย', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '29' },
+      { id: 59, seq: 59, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'วรพจน์ วรพิศาล', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '26' },
+      { id: 60, seq: 60, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'ชัยวัฒน์ แจ่มดวง', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '26' },
+      { id: 61, seq: 61, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'ฐานันดร์ ทิพเวส', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '28' },
+      { id: 62, seq: 62, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'ชูเกียรติ พงษ์ถาวร', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '29' },
+      { id: 63, seq: 63, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ท.', name: 'ศักดิ์ดา รัตนแสง', pos: 'ผทค.พิเศษ ทอ.', nro: '', classYear: '27' },
+      { id: 64, seq: 64, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'วิสูตร งิ้วแหลม', pos: 'ลก.ทอ.', nro: 'นรอ.', classYear: '29' },
+      { id: 65, seq: 65, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'อธิษฐ์ สงวนศักดิ์', pos: 'จก.สบ.ทอ.', nro: '', classYear: '27' },
+      { id: 66, seq: 66, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'นรุธ กำเนิดนักตะ', pos: 'จก.กง.ทอ.', nro: 'นรอ.', classYear: '30' },
+      { id: 67, seq: 67, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'วสันต์ บัณฑิตศักดิ์สกุล', pos: 'จก.จร.ทอ.', nro: 'นรอ.', classYear: '29' },
+      { id: 68, seq: 68, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ภานุ แก้วอำไพ', pos: 'ผอ.สตน.ทอ.', nro: '', classYear: '27' },
+      { id: 69, seq: 69, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'อภิชาต บุญเพ็ชร์', pos: 'ผอ.สนภ.ทอ.', nro: '', classYear: '28' },
+      { id: 70, seq: 70, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'จักรพันธ์ คงศักดิ์', pos: 'ผอ.สธน.ทอ.', nro: '', classYear: '' },
+      { id: 71, seq: 71, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'สุรงกานต์ ท้าวสัน', pos: 'ผอ.ศซบ.ทอ.', nro: '', classYear: '27' },
+      { id: 72, seq: 72, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'วุฒิ น้อยเชี่ยวกาญจน์', pos: 'ผอ.สบน.ทอ.', nro: 'นรอ.', classYear: '30' },
+      { id: 73, seq: 73, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'นภดร คงเสถียร', pos: 'ผบ.รร.การบิน', nro: '', classYear: '31' },
+      { id: 74, seq: 74, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ศุภกร จิตตรีขันธ์', pos: 'ผบ.ศปอว.ทอ.', nro: '', classYear: '28' },
+      { id: 75, seq: 75, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ฉัตรชัย แก้วประยูร', pos: 'จก.พธ.ทอ.', nro: '', classYear: '26' },
+      { id: 76, seq: 76, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'วิษณุ คุ้มพะเนียด', pos: 'จก.ชย.ทอ.', nro: '', classYear: '27' },
+      { id: 77, seq: 77, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'พนม บุญถนอม', pos: 'จก.ขส.ทอ.', nro: '', classYear: '27' },
+      { id: 78, seq: 78, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'กฤษณัฐ กาญจนกุล', pos: 'ผอ.ศซว.ทอ.', nro: '', classYear: '31' },
+      { id: 79, seq: 79, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'สรรเพ็ชญ์ ธีระวุฒิ', pos: 'จก.สก.ทอ.', nro: '', classYear: '31' },
+      { id: 80, seq: 80, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ณัฏฐวุฒิ เจียมไชยศรี', pos: 'ผอ.สวบ.ทอ.', nro: '', classYear: '' },
+      { id: 81, seq: 81, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'อนิรุทธ์ รัฐพร', pos: 'ผบ.ดม.', nro: 'นรอ.', classYear: '29' },
+      { id: 82, seq: 82, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'พุทธพงศ์ ผลชีวิน', pos: 'รอง ผบ.อย.', nro: 'นรอ.', classYear: '32' },
+      { id: 83, seq: 83, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'วุฒิกร สุวารี', pos: 'รอง ผบ.อย.', nro: 'นรอ.', classYear: '31' },
+      { id: 84, seq: 84, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ขวัญชาติ ชวนสนิท', pos: 'รอง จก.กพ.ทอ.', nro: '', classYear: '29' },
+      { id: 85, seq: 85, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ประเสริฐวิษณุ มหาขันธ์', pos: 'รอง จก.ขว.ทอ.', nro: 'นรอ.', classYear: '29' },
+      { id: 86, seq: 86, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'เจริญ วัฒนศรีมงคล', pos: 'รอง จก.ยก.ทอ.', nro: 'นรอ.', classYear: '31' },
+      { id: 87, seq: 87, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ภูษิต ดนตรี', pos: 'รอง จก.กบ.ทอ.', nro: '', classYear: '28' },
+      { id: 88, seq: 88, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'สหกรม นาคประดิษฐ์', pos: 'รอง จก.กร.ทอ.', nro: '', classYear: '27' },
+      { id: 89, seq: 89, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'อนันต์ รัตนสำเนียง', pos: 'รอง จก.ทสส.ทอ.', nro: '', classYear: '27' },
+      { id: 90, seq: 90, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'สีฆโชค ชาญนำสิน', pos: 'รอง ปช.ทอ.', nro: 'นรอ.', classYear: '29' },
+      { id: 91, seq: 91, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ปราโมทย์ เค้ามงคลกิจ', pos: 'รอง เสธ.คปอ.', nro: 'นรอ.', classYear: '30' },
+      { id: 92, seq: 92, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ชนาถ วงศ์ตลาดขวัญ', pos: 'รอง จก.ชอ.', nro: '', classYear: '25' },
+      { id: 93, seq: 93, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ยุคนธร พึ่งทองหล่อ', pos: 'รอง จก.ชอ.', nro: '', classYear: '28' },
+      { id: 94, seq: 94, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'อัครพล ทองสุรเดช', pos: 'รอง จก.สอ.ทอ.', nro: '', classYear: '27' },
+      { id: 95, seq: 95, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ยุทธนา ทองสง', pos: 'รอง จก.สอ.ทอ.', nro: '', classYear: '29' },
+      { id: 96, seq: 96, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'สุจิชัย สินคีรี', pos: 'รอง จก.สพ.ทอ.', nro: '', classYear: '27' },
+      { id: 97, seq: 97, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.หญิง', name: 'บุษกร ภมร', pos: 'รอง จก.พอ.', nro: '', classYear: '' },
+      { id: 98, seq: 98, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'พฤทธิ์ ตึกสุอินทร์', pos: 'รอง จก.ยศ.ทอ.', nro: 'นรอ.', classYear: '27' },
+      { id: 99, seq: 99, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ประภาส เอี่ยมโมพี', pos: 'รอง จก.ยศ.ทอ./ผอ.สบศ.ยศ.ทอ.', nro: '', classYear: '28' },
+      { id: 100, seq: 100, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'มณเฑียร หมีโชติ', pos: 'รอง ผบ.รร.นนก.', nro: 'นรอ.', classYear: '29' },
+      { id: 101, seq: 101, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'จารุวัฒน์ วัดละเอียด', pos: 'รอง ผบ.รร.นนก.', nro: '', classYear: '30' },
+      { id: 102, seq: 102, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ชาติ ดิถีเพ็ง', pos: 'รอง ผอ.ศวอ.ทอ.', nro: 'นรอ.', classYear: '27' },
+      { id: 103, seq: 103, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'อนุกูล อ่อนจันทร์อม', pos: 'รอง ผอ.ศวอ.ทอ.', nro: '', classYear: '28' },
+      { id: 104, seq: 104, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'นรัญจ์ หิญชีระนันทน์', pos: 'เสธ.อย.', nro: '', classYear: '31' },
+      { id: 105, seq: 105, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'เขมบดินทร์ วงศ์หมึก', pos: 'เสธ.ชอ.', nro: '', classYear: '30' },
+      { id: 106, seq: 106, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'นิวัติ เนียมพลอย', pos: 'เสธ.สอ.ทอ.', nro: '', classYear: '30' },
+      { id: 107, seq: 107, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'เดชา เยาว์นุ่น', pos: 'เสธ.สพ.ทอ.', nro: '', classYear: '28' },
+      { id: 108, seq: 108, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'วัฒนศักดิ์ เพิ่มทรัพย์', pos: 'เสธ.พอ.', nro: '', classYear: '' },
+      { id: 109, seq: 109, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'วรพจน์ เขียวสมบูรณ์', pos: 'เสธ.ยศ.ทอ.', nro: '', classYear: '28' },
+      { id: 110, seq: 110, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'คมกฤช เพชรสุข', pos: 'เสธ.รร.นนก.', nro: 'นรอ.', classYear: '32' },
+      { id: 111, seq: 111, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ชนะรัฐ จันทรุเบกษา', pos: 'ผบ.ศบพ.', nro: 'นรอ.', classYear: '30' },
+      { id: 112, seq: 112, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ศราวุฒิ สุวรรณ์', pos: 'ผบ.ศฮพ.', nro: 'นรอ.', classYear: '29' },
+      { id: 113, seq: 113, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ปรธร จีนะวัฒน์', pos: 'ผอ.ศกอ.', nro: 'นรอ.', classYear: '' },
+      { id: 114, seq: 114, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'กฤษณ์ เกตุรักษ์', pos: 'ผอ.สพร.ทอ.', nro: '', classYear: '28' },
+      { id: 115, seq: 115, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'นภัสดล บวรพัฒนคุณ', pos: 'ผอ.สง.ปรมน.ทอ.', nro: '', classYear: '27' },
+      { id: 116, seq: 116, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'เสรวรรถ คล้ายพุฒ', pos: 'ผอ.สนพ.กพ.ทอ.', nro: '', classYear: '32' },
+      { id: 117, seq: 117, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'กิติรัช ศรีสังข์', pos: 'ผอ.สปพ.กพ.ทอ.', nro: '', classYear: '29' },
+      { id: 118, seq: 118, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ณรงค์ คำเนตร', pos: 'ผอ.สนผ.ขว.ทอ.', nro: '', classYear: '30' },
+      { id: 119, seq: 119, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'พฐา แก่นทับทิม', pos: 'ผอ.สนข.ขว.ทอ.', nro: '', classYear: '32' },
+      { id: 120, seq: 120, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'เนาวมรัตน์ ประพัฒน์ทอง', pos: 'ผอ.สนผ.ยก.ทอ.', nro: 'นรอ.', classYear: '31' },
+      { id: 121, seq: 121, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'วิศรุต จันทประดิษฐ์', pos: 'ผอ.สยก.ยก.ทอ.', nro: 'นรอ.', classYear: '32' },
+      { id: 122, seq: 122, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'นเรศ เยี่ยมสถาน', pos: 'ผอ.สกฝ.ยก.ทอ.', nro: '', classYear: '32' },
+      { id: 123, seq: 123, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ชัยยงค์ สุขศรีสมบูรณ์', pos: 'ผอ.สนผ.กบ.ทอ.', nro: '', classYear: '29' },
+      { id: 124, seq: 124, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ชุมวิทย์ ถีระแก้ว', pos: 'ผอ.สกบ.กบ.ทอ.', nro: '', classYear: '30' },
+      { id: 125, seq: 125, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ทวินพัฒก์ จบกลศึก', pos: 'ผอ.สจย.กบ.ทอ.', nro: 'นรอ.', classYear: '30' },
+      { id: 126, seq: 126, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'สมบัติ วงศาโรจน์', pos: 'ผอ.สนผ.กร.ทอ.', nro: '', classYear: '27' },
+      { id: 127, seq: 127, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'สุวัฒน์ จตุรงค์พลาธิปัต', pos: 'ผอ.สกป.กร.ทอ.', nro: '', classYear: '28' },
+      { id: 128, seq: 128, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'นภรักษ์ แสงเงิน', pos: 'ผอ.สนผ.ทสส.ทอ.', nro: '', classYear: '30' },
+      { id: 129, seq: 129, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ศมกฤต ธานีรัตน์', pos: 'ผอ.สบค.ทสส.ทอ.', nro: '', classYear: '30' },
+      { id: 130, seq: 130, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ชยศว์ สวรรค์สรรค์', pos: 'ผอ.สบท.สปช.ทอ.', nro: '', classYear: '30' },
+      { id: 131, seq: 131, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'อรรถพร ทับทิมอ่อน', pos: 'ผอ.สบง.สปช.ทอ.', nro: '', classYear: '29' },
+      { id: 132, seq: 132, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ภิญโญ ศรีวิยะ', pos: 'ผบ.ศปอ.คปอ.', nro: '', classYear: '32' },
+      { id: 133, seq: 133, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'จักรกฤษณ์ กลิ่นสาหร่าย', pos: 'ผบ.ศกป.คปอ.', nro: '', classYear: '31' },
+      { id: 134, seq: 134, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ฉกาจ ทองตะโก', pos: 'ผบ.ศขฝล.คปอ.', nro: '', classYear: '30' },
+      { id: 135, seq: 135, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'สิทธิพล ป้อมตรี', pos: 'ผบ.ศคว.คปอ.', nro: '', classYear: '30' },
+      { id: 136, seq: 136, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'เจริญชัย สารมานิตย์', pos: 'ผบ.ศทย.อย.', nro: '', classYear: '28' },
+      { id: 137, seq: 137, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'สยม บุนนาค', pos: 'ผอ.รพ.ภูมิพลอดุลยเดช พอ.', nro: '', classYear: '' },
+      { id: 138, seq: 138, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.หญิง', name: 'แสงเดือน มโยทาร', pos: 'ผอ.รพ.จันทรุเบกษา พอ.', nro: '', classYear: '' },
+      { id: 139, seq: 139, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.หญิง', name: 'อัยย์ญาดา พักตรพันธานนท์', pos: 'ผอ.รพ.ทมร.พอ.', nro: '', classYear: '' },
+      { id: 140, seq: 140, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.หญิง', name: 'จุฑารัตน์ เมฆมัลลิกา', pos: 'ผอ.ศปพ.พอ.', nro: '', classYear: '' },
+      { id: 141, seq: 141, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'พรเดชน์ คงปั้น', pos: 'ผบ.วทอ.ยศ.ทอ.', nro: 'นรอ.', classYear: '29' },
+      { id: 142, seq: 142, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ณัฐวุฒิ อจลบุญ', pos: 'ผบ.รร.สธ.ทอ.ยศ.ทอ.', nro: 'นรอ.', classYear: '29' },
+      { id: 143, seq: 143, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'รศ.สมเกียรติ สุกางโฮง', pos: 'ผอ.กกศ.รร.นนก.', nro: '', classYear: '26' },
+      { id: 144, seq: 144, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'รศ.เฉลิมชัย ชูชาติพงษ์', pos: 'ผอ.สบฑ.รร.นนก.', nro: '', classYear: '27' },
+      { id: 145, seq: 145, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ไตรรัตน์ เกียรติภัทราภรณ์', pos: 'ผอ.สวจ.ศวอ.ทอ.', nro: '', classYear: '30' },
+      { id: 146, seq: 146, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'เอกชัย น้อยพันธุ์', pos: 'ผช.หน.คณะ ฝสธ.ประจำ ผบช.', nro: '', classYear: '30' },
+      { id: 147, seq: 147, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'สุรศักดิ์ เสสะเวช (ปรับย้ายเข้าวังฯ)', pos: 'หน.ฝสธ.ประจำ รอง ผบ.ทอ.(รอโปรดเกล้ารอบ เม.ย.)', nro: '', classYear: '31' },
+      { id: 148, seq: 148, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'สุนทร ผ่องอำไพ', pos: 'หน.ฝสธ.ประจำ ผช.ผบ.ทอ.(สายงานยุทธบริการ)', nro: '', classYear: '29' },
+      { id: 149, seq: 149, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'นรินทร์ กิ่งเงิน', pos: 'หน.ฝสธ.ประจำ ผช.ผบ.ทอ.(สายงานกิจการพิเศษ)', nro: '', classYear: '29' },
+      { id: 150, seq: 150, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'จิตติวุฒิ วันทนา', pos: 'หน.ฝสธ.ประจำ เสธ.ทอ.', nro: '', classYear: '30' },
+      { id: 151, seq: 151, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'เอกกมล ชวลิกุล', pos: 'ผช.หน.ฝสธ.ประจำ ผบ.ทอ.', nro: '', classYear: '' },
+      { id: 152, seq: 152, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ก่อเกียรติ ทองนพคุณ', pos: 'ผชก.ทอ.', nro: '', classYear: '27' },
+      { id: 153, seq: 153, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ประจง ศรีสุข', pos: 'ผชก.ทอ.', nro: '', classYear: '28' },
+      { id: 154, seq: 154, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'อลงกต แต้มประเสริฐ', pos: 'ผชก.ทอ.', nro: '', classYear: '29' },
+      { id: 155, seq: 155, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'สมาน มูลกัน', pos: 'ผชก.ทอ.', nro: '', classYear: '29' },
+      { id: 156, seq: 156, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'รุ่งวิทย์ วัณณรถ', pos: 'ผชก.ทอ.', nro: '', classYear: '28' },
+      { id: 157, seq: 157, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ธนากร สีดอกบวบ', pos: 'วิศวกรอาวุโส ชอ.', nro: '', classYear: '29' },
+      { id: 158, seq: 158, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ปิยะนันท์ นันทเสนีย์', pos: 'ผทค.ทอ.', nro: '', classYear: '28' },
+      { id: 159, seq: 159, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'อาทิตย์ พัวสุวรรณ', pos: 'ผทค.ทอ.', nro: '', classYear: '27' },
+      { id: 160, seq: 160, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ธนินรัฐ ภูพงศ์พยัคฆ์', pos: 'ผทค.ทอ.', nro: '', classYear: '26' },
+      { id: 161, seq: 161, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'วัฒนา อนุกูล', pos: 'ผทค.ทอ.', nro: '', classYear: '27' },
+      { id: 162, seq: 162, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ประเสริฐ นากรักษา', pos: 'ผทค.ทอ.', nro: '', classYear: '28' },
+      { id: 163, seq: 163, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'สืบพงศ์ ศาตะมาน', pos: 'ผทค.ทอ.', nro: '', classYear: '27' },
+      { id: 164, seq: 164, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'สุรศักดิ์ ปั้นเพชร์', pos: 'ผทค.ทอ.', nro: '', classYear: '29' },
+      { id: 165, seq: 165, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'กิจจา โสมทิพย์', pos: 'ผทค.ทอ.', nro: '', classYear: '26' },
+      { id: 166, seq: 166, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ภคินท์ เพชรรัตน์', pos: 'ผทค.ทอ.', nro: '', classYear: '28' },
+      { id: 167, seq: 167, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.หญิง', name: 'วราภรณ์ เกิงฝาก', pos: 'ผทค.ทอ.', nro: '', classYear: '' },
+      { id: 168, seq: 168, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'พิเศษ อรกูล', pos: 'ผทค.ทอ.', nro: '', classYear: '28' },
+      { id: 169, seq: 169, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'จรัสพงษ์ ถวายทรัพย์', pos: 'ผทค.ทอ.', nro: '', classYear: '26' },
+      { id: 170, seq: 170, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'กวินทัต แสงสุระ', pos: 'ผทค.ทอ.', nro: '', classYear: '27' },
+      { id: 171, seq: 171, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ธนาวัตร วัฒนธำรง', pos: 'ผทค.ทอ.', nro: '', classYear: '28' },
+      { id: 172, seq: 172, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ปรีชา มลิวัลย์', pos: 'ผทค.ทอ.', nro: '', classYear: '30' },
+      { id: 173, seq: 173, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ชนาวีร์ กลิ่นมาลี', pos: 'ผทค.ทอ.', nro: '', classYear: '31' },
+      { id: 174, seq: 174, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'อภิชาติ บุตรสาทร', pos: 'ผทค.ทอ.', nro: '', classYear: '27' },
+      { id: 175, seq: 175, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ชูชาติ ท้าวประยูร', pos: 'ผทค.ทอ.', nro: '', classYear: '28' },
+      { id: 176, seq: 176, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'วรากร พูลประเสริฐ', pos: 'ผทค.ทอ.', nro: '', classYear: '28' },
+      { id: 177, seq: 177, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'ชวภณ ยิ้มพงษ์', pos: 'ผทค.ทอ.', nro: 'นรอ.', classYear: '31' },
+      { id: 178, seq: 178, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.', name: 'วินัย มุกดา', pos: 'ผทค.ทอ.', nro: '', classYear: '25' },
+      { id: 179, seq: 179, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.หญิง', name: 'สายฝน นิลจุลกะ', pos: 'ผทค.ทอ.', nro: '', classYear: '' },
+      { id: 180, seq: 180, group: 'น.ชั้นผู้ใหญ่ ทอ.', rank: 'พล.อ.ต.หญิง', name: 'วัลลภา อันดารา', pos: 'ผทค.ทอ.', nro: '', classYear: '' },
+      { id: 181, seq: 1, group: 'ผบ.กองบิน', rank: 'น.อ.', name: 'ภาสกร ไชยกำเนิด', pos: 'ผบ.บน.1', nro: 'นรอ.', classYear: '35' },
+      { id: 182, seq: 2, group: 'ผบ.กองบิน', rank: 'น.อ.', name: 'อานนท์ สิริปริญญา', pos: 'ผบ.บน.2', nro: 'นรอ.', classYear: '' },
+      { id: 183, seq: 3, group: 'ผบ.กองบิน', rank: 'น.อ.', name: 'ทรงศักดิ์ ธรรมสาร', pos: 'ผบ.บน.3', nro: 'นรอ.', classYear: '35' },
+      { id: 184, seq: 4, group: 'ผบ.กองบิน', rank: 'น.อ.', name: 'นิพิธ วิชัยดิษฐ', pos: 'ผบ.บน.4', nro: 'นรอ.', classYear: '38' },
+      { id: 185, seq: 5, group: 'ผบ.กองบิน', rank: 'น.อ.', name: 'รัตนศักดิ์ โพธิ์แก้ว', pos: 'ผบ.บน.5', nro: '', classYear: '' },
+      { id: 186, seq: 6, group: 'ผบ.กองบิน', rank: 'น.อ.', name: 'ฉัตฤกษ์ ป้องกันภัย', pos: 'ผบ.บน.6', nro: 'นรอ.', classYear: '35' },
+      { id: 187, seq: 7, group: 'ผบ.กองบิน', rank: 'น.อ.', name: 'ศุภวัจน์ จิตรมนตรี', pos: 'ผบ.บน.7', nro: 'นรอ.', classYear: '35' },
+      { id: 188, seq: 8, group: 'ผบ.กองบิน', rank: 'น.อ.', name: 'บุญรัตน์ ฤทธิประภาส', pos: 'ผบ.บน.21', nro: 'นรอ.', classYear: '37' },
+      { id: 189, seq: 9, group: 'ผบ.กองบิน', rank: 'น.อ.', name: 'กิตติ ธนบวรยศ', pos: 'ผบ.บน.23', nro: '', classYear: '' },
+      { id: 190, seq: 10, group: 'ผบ.กองบิน', rank: 'น.อ.', name: 'ธีระยุทธ เกื้อสกุล', pos: 'ผบ.บน.41', nro: '', classYear: '' },
+      { id: 191, seq: 11, group: 'ผบ.กองบิน', rank: 'น.อ.', name: 'พนม ดอนตุ้มไพร', pos: 'ผบ.บน.46', nro: '', classYear: '' },
+      { id: 192, seq: 12, group: 'ผบ.กองบิน', rank: 'น.อ.', name: 'ณัฏปภัสร์ พุทธินนทนะวงษ์', pos: 'ผบ.บน.56', nro: 'นรอ.', classYear: '35' },
+      { id: 193, seq: 13, group: 'ผบ.กองบิน', rank: 'น.อ.', name: 'พิสิฐ เทพสุวรรณ', pos: 'ศูนย์การฝึกกองทัพอากาศน้ำพอง', nro: 'นรอ.', classYear: '38' }
+    ];
+
+    // จัดรูปแบบยศสำหรับนายทหารหญิงให้มีคำว่า "หญิง" ต่อท้ายยศเสมอ เช่น พล.อ.อ.หญิง, พล.อ.ท.หญิง, พล.อ.ต.หญิง, น.อ.หญิง
+    (function normalizeFemaleRanks() {
+      for (let i = 0; i < OFFICERS_DATA.length; i++) {
+        const o = OFFICERS_DATA[i];
+        o.rank = String(o.rank || '').trim().replace(/\s+หญิง$/, 'หญิง');
+        const nameStr = String(o.name || '').trim();
+        const m = nameStr.match(/^หญิง\s+(.+)$/);
+        if (m) {
+          if (!/หญิง$/.test(o.rank)) {
+            o.rank = o.rank + 'หญิง';
+          }
+          o.name = m[1].trim();
+        }
+      }
+    })();
+
+    let toastTimer = null;
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    function thaiToArabic(str) {
+      const map = { '๐': '0', '๑': '1', '๒': '2', '๓': '3', '๔': '4', '๕': '5', '๖': '6', '๗': '7', '๘': '8', '๙': '9' };
+      return String(str || '').replace(/[๐-๙]/g, function(ch) {
+        return map[ch] || ch;
+      });
+    }
+
+    function populateClassYearFilter() {
+      const select = document.getElementById('filterClassYear');
+      if (!select) return;
+      const seen = {};
+      const years = [];
+      for (let i = 0; i < OFFICERS_DATA.length; i++) {
+        const y = String(OFFICERS_DATA[i].classYear || '').trim();
+        if (y && !seen[y]) {
+          seen[y] = true;
+          years.push(y);
+        }
+      }
+      years.sort(function(a, b) {
+        return Number(a) - Number(b);
+      });
+
+      let html = '<option value="ALL">ทั้งหมด</option>';
+      for (let i = 0; i < years.length; i++) {
+        const y = escapeHtml(years[i]);
+        html += '<option value="' + y + '">ตท. ' + y + '</option>';
+      }
+      html += '<option value="NONE">ไม่ระบุรุ่น</option>';
+      select.innerHTML = html;
+    }
+
+    const RANK_ORDER = ['พล.อ.อ.', 'พล.อ.ท.', 'พล.อ.ต.', 'พล.อ.ต.หญิง', 'น.อ.'];
+
+    function isFemaleOfficer(o) {
+      return /หญิง$/.test(String((o && o.rank) || '').trim());
+    }
+
+    function getNameSortKey(name) {
+      return String(name || '').replace(/^(รศ\.|ผศ\.|ศ\.|ดร\.|นพ\.|พญ\.)\s*/, '').trim();
+    }
+
+    function getRankList() {
+      const ranks = [];
+      const seen = {};
+      for (let i = 0; i < OFFICERS_DATA.length; i++) {
+        const r = String(OFFICERS_DATA[i].rank || '').trim();
+        if (r && !seen[r]) {
+          seen[r] = true;
+          ranks.push(r);
+        }
+      }
+      ranks.sort(function(a, b) {
+        const ia = RANK_ORDER.indexOf(a);
+        const ib = RANK_ORDER.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b, 'th');
+      });
+      return ranks;
+    }
+
+    function getCurrentFilters() {
+      return {
+        q: thaiToArabic(document.getElementById('searchInput').value).replace(/\s+/g, ' ').trim().toLowerCase(),
+        group: document.getElementById('filterGroup').value,
+        rank: document.getElementById('filterRank').value,
+        gender: document.getElementById('filterGender').value,
+        nro: document.getElementById('filterNro').value,
+        classYear: document.getElementById('filterClassYear').value,
+        sortBy: document.getElementById('sortBy').value
+      };
+    }
+
+    function hasActiveFilter(filters) {
+      return Boolean(
+        filters.q ||
+        filters.group !== 'ALL' ||
+        filters.rank !== 'ALL' ||
+        filters.gender !== 'ALL' ||
+        filters.nro !== 'ALL' ||
+        filters.classYear !== 'ALL'
+      );
+    }
+
+    function matchesFilters(o, filters, ignoreKey) {
+      if (ignoreKey !== 'group' && filters.group !== 'ALL' && o.group !== filters.group) return false;
+      if (ignoreKey !== 'gender') {
+        const isFemale = isFemaleOfficer(o);
+        if (filters.gender === 'FEMALE' && !isFemale) return false;
+        if (filters.gender === 'MALE' && isFemale) return false;
+      }
+      if (ignoreKey !== 'rank' && filters.rank !== 'ALL' && o.rank !== filters.rank) return false;
+      if (ignoreKey !== 'nro') {
+        if (filters.nro === 'ONLY' && !o.nro) return false;
+        if (filters.nro === 'NONE' && o.nro) return false;
+      }
+      if (ignoreKey !== 'classYear') {
+        if (filters.classYear === 'NONE' && o.classYear) return false;
+        if (filters.classYear !== 'ALL' && filters.classYear !== 'NONE' && String(o.classYear) !== filters.classYear) return false;
+      }
+      if (ignoreKey !== 'q' && filters.q) {
+        const rankAlt = o.rank.indexOf('หญิง') !== -1 ? o.rank.replace(/\s*หญิง$/, ' หญิง') : '';
+        const classAlt = o.classYear ? 'ตท.' + o.classYear + ' ตท. ' + o.classYear : '';
+        const haystack = [o.seq, o.rank, rankAlt, o.name, o.pos, o.nro, o.classYear, classAlt, o.group].join(' ').toLowerCase();
+        if (haystack.indexOf(filters.q) === -1) return false;
+      }
+      return true;
+    }
+
+    function populateGenderFilter() {
+      const select = document.getElementById('filterGender');
+      if (!select) return;
+      select.innerHTML =
+        '<option value="ALL">ทั้งหมด</option>' +
+        '<option value="FEMALE">นายทหารหญิง</option>' +
+        '<option value="MALE">นายทหารชาย</option>';
+    }
+
+    function populateRankFilter() {
+      const select = document.getElementById('filterRank');
+      if (!select) return;
+      const ranks = getRankList();
+      let html = '<option value="ALL">ทั้งหมด</option>';
+      for (let i = 0; i < ranks.length; i++) {
+        const rv = escapeHtml(ranks[i]);
+        html += '<option value="' + rv + '">' + rv + '</option>';
+      }
+      select.innerHTML = html;
+    }
+
+    function updateFilterOptionCounts(filters) {
+      const rankSelect = document.getElementById('filterRank');
+      if (rankSelect) {
+        const rankCounts = {};
+        let rankAllCount = 0;
+        for (let i = 0; i < OFFICERS_DATA.length; i++) {
+          const o = OFFICERS_DATA[i];
+          if (matchesFilters(o, filters, 'rank')) {
+            rankAllCount++;
+            rankCounts[o.rank] = (rankCounts[o.rank] || 0) + 1;
+          }
+        }
+        for (let i = 0; i < rankSelect.options.length; i++) {
+          const opt = rankSelect.options[i];
+          const val = opt.value;
+          if (val === 'ALL') {
+            opt.textContent = 'ทั้งหมด (' + rankAllCount.toLocaleString('th-TH') + ')';
+          } else {
+            opt.textContent = val + ' (' + (rankCounts[val] || 0).toLocaleString('th-TH') + ')';
+          }
+        }
+      }
+
+      const genderSelect = document.getElementById('filterGender');
+      if (genderSelect) {
+        let gAll = 0;
+        let gFemale = 0;
+        let gMale = 0;
+        for (let i = 0; i < OFFICERS_DATA.length; i++) {
+          const o = OFFICERS_DATA[i];
+          if (matchesFilters(o, filters, 'gender')) {
+            gAll++;
+            if (isFemaleOfficer(o)) gFemale++;
+            else gMale++;
+          }
+        }
+        for (let i = 0; i < genderSelect.options.length; i++) {
+          const opt = genderSelect.options[i];
+          if (opt.value === 'ALL') {
+            opt.textContent = 'ทั้งหมด (' + gAll.toLocaleString('th-TH') + ')';
+          } else if (opt.value === 'FEMALE') {
+            opt.textContent = 'นายทหารหญิง (' + gFemale.toLocaleString('th-TH') + ')';
+          } else if (opt.value === 'MALE') {
+            opt.textContent = 'นายทหารชาย (' + gMale.toLocaleString('th-TH') + ')';
+          }
+        }
+      }
+    }
+
+    function getFilteredSortedOfficers(filters) {
+      const filtered = OFFICERS_DATA.filter(function(o) {
+        return matchesFilters(o, filters, null);
+      });
+
+      filtered.sort(function(a, b) {
+        if (filters.sortBy === 'name_asc') {
+          return getNameSortKey(a.name).localeCompare(getNameSortKey(b.name), 'th') || a.id - b.id;
+        }
+        if (filters.sortBy === 'class_asc') {
+          const ca = /^\d+$/.test(a.classYear) ? Number(a.classYear) : 9999;
+          const cb = /^\d+$/.test(b.classYear) ? Number(b.classYear) : 9999;
+          return ca - cb || a.id - b.id;
+        }
+        if (filters.sortBy === 'class_desc') {
+          const ca = /^\d+$/.test(a.classYear) ? Number(a.classYear) : -1;
+          const cb = /^\d+$/.test(b.classYear) ? Number(b.classYear) : -1;
+          return cb - ca || a.id - b.id;
+        }
+        return a.id - b.id;
+      });
+
+      return filtered;
+    }
+
+    function resetAllFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('filterGroup').value = 'ALL';
+      document.getElementById('filterRank').value = 'ALL';
+      document.getElementById('filterGender').value = 'ALL';
+      document.getElementById('filterNro').value = 'ALL';
+      document.getElementById('filterClassYear').value = 'ALL';
+      document.getElementById('sortBy').value = 'default';
+      render();
+    }
+
+    function render() {
+      const filters = getCurrentFilters();
+      const filteredActive = hasActiveFilter(filters);
+      const rows = getFilteredSortedOfficers(filters);
+      updateFilterOptionCounts(filters);
+
+      let totalSenior = 0;
+      let totalWing = 0;
+      let totalNro = 0;
+      let totalFemale = 0;
+      const femaleRankSeen = {};
+      const femaleRankList = [];
+      const seniorRankSeen = {};
+      const seniorRankList = [];
+
+      for (let i = 0; i < OFFICERS_DATA.length; i++) {
+        const item = OFFICERS_DATA[i];
+        if (item.group === 'น.ชั้นผู้ใหญ่ ทอ.') {
+          totalSenior++;
+          if (!seniorRankSeen[item.rank]) {
+            seniorRankSeen[item.rank] = true;
+            seniorRankList.push(item.rank);
+          }
+        }
+        if (item.group === 'ผบ.กองบิน') totalWing++;
+        if (item.nro) totalNro++;
+        if (isFemaleOfficer(item)) {
+          totalFemale++;
+          if (!femaleRankSeen[item.rank]) {
+            femaleRankSeen[item.rank] = true;
+            femaleRankList.push(item.rank);
+          }
+        }
+      }
+
+      seniorRankList.sort(function(a, b) {
+        const ia = RANK_ORDER.indexOf(a);
+        const ib = RANK_ORDER.indexOf(b);
+        return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+      });
+
+      let shownSenior = 0;
+      let shownWing = 0;
+      let shownNro = 0;
+      let shownFemale = 0;
+      for (let i = 0; i < rows.length; i++) {
+        const item = rows[i];
+        if (item.group === 'น.ชั้นผู้ใหญ่ ทอ.') shownSenior++;
+        if (item.group === 'ผบ.กองบิน') shownWing++;
+        if (item.nro) shownNro++;
+        if (isFemaleOfficer(item)) shownFemale++;
+      }
+
+      document.getElementById('statFiltered').textContent = rows.length.toLocaleString('th-TH');
+      document.getElementById('statTotal').textContent = 'จากทั้งหมด ' + OFFICERS_DATA.length.toLocaleString('th-TH') + ' รายชื่อ';
+
+      document.getElementById('statSenior').textContent = shownSenior.toLocaleString('th-TH');
+      document.getElementById('statSeniorSub').textContent = filteredActive
+        ? 'จากทั้งหมด ' + totalSenior.toLocaleString('th-TH') + ' รายชื่อ'
+        : seniorRankList.join(' / ');
+
+      document.getElementById('statWing').textContent = shownWing.toLocaleString('th-TH');
+      document.getElementById('statWingSub').textContent = filteredActive
+        ? 'จากทั้งหมด ' + totalWing.toLocaleString('th-TH') + ' รายชื่อ'
+        : 'ระดับ น.อ. / ผู้บังคับกองบิน';
+
+      document.getElementById('statNro').textContent = shownNro.toLocaleString('th-TH');
+      document.getElementById('statNroSub').textContent = filteredActive
+        ? 'จากทั้งหมด ' + totalNro.toLocaleString('th-TH') + ' รายชื่อ'
+        : 'เฉพาะที่ระบุ นรอ.';
+
+      document.getElementById('statFemale').textContent = shownFemale.toLocaleString('th-TH');
+      document.getElementById('statFemaleSub').textContent = filteredActive
+        ? 'จากทั้งหมด ' + totalFemale.toLocaleString('th-TH') + ' รายชื่อ'
+        : (femaleRankList.length > 0 ? femaleRankList.join(' / ') : 'ไม่มีข้อมูล');
+
+      const searchInput = document.getElementById('searchInput');
+      document.getElementById('btnClearSearch').classList.toggle('hidden', !searchInput.value);
+
+      const tbody = document.getElementById('tableBody');
+      const mobileList = document.getElementById('mobileList');
+      const emptyState = document.getElementById('emptyState');
+
+      if (rows.length === 0) {
+        tbody.innerHTML = '';
+        mobileList.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      let tableHtml = '';
+      let mobileHtml = '';
+
+      for (let i = 0; i < rows.length; i++) {
+        const o = rows[i];
+        const seqText = escapeHtml(o.seq);
+        const rankText = escapeHtml(o.rank);
+        const nameText = escapeHtml(o.name);
+        const posText = o.pos ? escapeHtml(o.pos) : '<span class="text-slate-300">-</span>';
+        const isFemale = isFemaleOfficer(o);
+        const isWing = o.group === 'ผบ.กองบิน';
+
+        const rankBadgeClass = isFemale
+          ? 'bg-indigo-50 text-indigo-800 border border-indigo-200'
+          : 'bg-rtaf-navy/10 text-rtaf-navy border border-transparent';
+
+        const groupTagDesktop = isWing
+          ? '<div class="text-[10px] font-semibold text-rtaf-sky whitespace-nowrap mt-0.5">ผบ.กองบิน</div>'
+          : '<div class="text-[10px] text-slate-400 whitespace-nowrap mt-0.5">น.ชั้นผู้ใหญ่</div>';
+
+        const groupTagMobile = isWing
+          ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-50 text-rtaf-sky border border-sky-200 shrink-0">ผบ.กองบิน</span>'
+          : '<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-500 shrink-0">น.ชั้นผู้ใหญ่</span>';
+
+        const nroBadge = o.nro
+          ? '<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">' + escapeHtml(o.nro) + '</span>'
+          : '<span class="text-slate-300">-</span>';
+
+        const classBadge = o.classYear
+          ? '<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-rtaf-blue border border-sky-200">' + escapeHtml(o.classYear) + '</span>'
+          : '<span class="text-slate-300">-</span>';
+
+        tableHtml +=
+          '<tr class="hover:bg-sky-50/70 transition">' +
+            '<td class="py-3 px-3 text-center">' +
+              '<div class="font-medium text-slate-600 leading-tight">' + seqText + '</div>' +
+              groupTagDesktop +
+            '</td>' +
+            '<td class="py-3 px-3.5 whitespace-nowrap">' +
+              '<span class="inline-block px-2 py-0.5 mr-1.5 rounded-md text-xs font-semibold ' + rankBadgeClass + '">' + rankText + '</span>' +
+              '<span class="font-medium text-slate-900">' + nameText + '</span>' +
+            '</td>' +
+            '<td class="py-3 px-3.5 text-slate-700">' + posText + '</td>' +
+            '<td class="py-3 px-3.5 text-center">' + nroBadge + '</td>' +
+            '<td class="py-3 px-3.5 text-center">' + classBadge + '</td>' +
+            '<td class="py-3 px-3.5 text-center">' +
+              '<button type="button" onclick="copyRow(' + o.id + ')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-rtaf-sky hover:text-white text-rtaf-navy transition cursor-pointer" title="คัดลอกข้อมูลแถว">คัดลอก</button>' +
+            '</td>' +
+          '</tr>';
+
+        mobileHtml +=
+          '<div class="p-4 space-y-2">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<span class="text-xs font-semibold text-slate-400 mr-1.5">#' + seqText + '</span>' +
+                '<span class="inline-block px-1.5 py-0.5 mr-1.5 rounded text-xs font-semibold ' + rankBadgeClass + '">' + rankText + '</span>' +
+                '<span class="font-bold text-rtaf-navy">' + nameText + '</span>' +
+              '</div>' +
+              groupTagMobile +
+            '</div>' +
+            '<div class="text-sm text-slate-700">' + (o.pos ? escapeHtml(o.pos) : '<span class="text-slate-400">ไม่ระบุตำแหน่ง</span>') + '</div>' +
+            '<div class="flex items-center justify-between gap-2 pt-1">' +
+              '<div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">' +
+                '<span>รุ่น ตท.: <strong class="text-rtaf-blue">' + (o.classYear ? escapeHtml(o.classYear) : '-') + '</strong></span>' +
+                (o.nro ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">' + escapeHtml(o.nro) + '</span>' : '') +
+              '</div>' +
+              '<button type="button" onclick="copyRow(' + o.id + ')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-rtaf-sky hover:text-white text-rtaf-navy transition cursor-pointer shrink-0">คัดลอก</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      tbody.innerHTML = tableHtml;
+      mobileList.innerHTML = mobileHtml;
+    }
+
+    window.copyRow = function(id) {
+      let o = null;
+      for (let i = 0; i < OFFICERS_DATA.length; i++) {
+        if (OFFICERS_DATA[i].id === id) {
+          o = OFFICERS_DATA[i];
+          break;
+        }
+      }
+      if (!o) return;
+      const rankAndName = (o.rank + ' ' + o.name).trim();
+      const posPart = o.pos ? ' ' + o.pos.trim() : '';
+      const metaParts = [];
+      if (o.nro) metaParts.push(o.nro.trim());
+      if (o.classYear) metaParts.push('ตท.' + String(o.classYear).trim());
+      const metaPart = metaParts.length > 0 ? '(' + metaParts.join(' | ') + ')' : '';
+      const text = rankAndName + posPart + metaPart;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกข้อมูล "' + o.rank + ' ' + o.name + '" แล้ว');
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกได้');
+      }
+      document.body.removeChild(ta);
+    };
+
+    window.handleLogoFallback = function(img) {
+      const step = img.dataset.fallbackStep || '0';
+      if (step === '0') {
+        img.dataset.fallbackStep = '1';
+        img.src = 'Royal_Thai_Air_Force.webp';
+      } else {
+        img.classList.add('hidden');
+        const fb = document.getElementById('rtafLogoFallback');
+        if (fb) {
+          fb.classList.remove('hidden');
+          fb.classList.add('flex');
+        }
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      populateGenderFilter();
+      populateRankFilter();
+      populateClassYearFilter();
+      render();
+
+      document.getElementById('searchInput').addEventListener('input', render);
+
+      const selectIds = ['filterGroup', 'filterRank', 'filterGender', 'filterNro', 'filterClassYear', 'sortBy'];
+      for (let i = 0; i < selectIds.length; i++) {
+        const el = document.getElementById(selectIds[i]);
+        if (el) {
+          el.addEventListener('change', render);
+        }
+      }
+
+      document.getElementById('btnClearSearch').addEventListener('click', function() {
+        document.getElementById('searchInput').value = '';
+        render();
+      });
+
+      document.getElementById('btnResetFilters').addEventListener('click', resetAllFilters);
+
+      const btnEmptyReset = document.getElementById('btnEmptyReset');
+      if (btnEmptyReset) {
+        btnEmptyReset.addEventListener('click', resetAllFilters);
+      }
+    });
+  </script>
+</body>
+</html>
